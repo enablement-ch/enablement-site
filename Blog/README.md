@@ -6,7 +6,7 @@ Framework and implementation record, 2026-11-01. The Astro blog index, article t
 
 Build a native `/blog` index and `/blog/[slug]` article template in the existing Astro site. Store articles as Markdown content entries with validated frontmatter. Use one article production skill to research and draft an evidence-backed entry, and one publishing skill to validate and integrate an approved entry into the site. Keep editorial approval before publication. Start with a small set of strong articles tied to Enablement's three services and real customer evidence, then use the agency dashboard and Search Console to choose and revise topics.
 
-The design should borrow navigational and comparison patterns from Frontal and Understory, while using Enablement's dark palette, typography, frame, and proof rules in the shared `enablement-brain/Design/site-plan.md`. The blog should look like part of the current site, with an especially comfortable long-form reading surface.
+The design should borrow navigational and comparison patterns from Frontal and Understory, while using Enablement's dark palette, typography, frame, and proof rules in the shared `enablement-brain/Branding and Design Guidelines/site-plan.md`. The blog should look like part of the current site, with an especially comfortable long-form reading surface.
 
 ## What the reference blogs show
 
