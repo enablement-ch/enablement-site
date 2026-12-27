@@ -3,14 +3,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import LinkedInResultsCarousel from "../components/LinkedInResultsCarousel.astro";
 import VideoTestimonials from "../components/VideoTestimonials.astro";
 
-const dms = [
-  "/linkedin-results/img/dms/dm-carolyn-b.png",
-  "/linkedin-results/img/dms/dm-jennifer-b.png",
-  "/linkedin-results/img/dms/dm-arman-b.png",
-  "/linkedin-results/img/dms/dm-jake-b.png",
-  "/linkedin-results/img/dms/dm-enrico-b.png",
-];
-
 const meetingUrl = "https://revenue.enablement.ch/meetings/g-kralinger/firstmeeting-website";
 const ctaLabel = "I want to fix my LinkedIn system";
 
@@ -145,46 +137,40 @@ const questions = [
       </div>
     </section>
 
-    <section class="section attention-section" id="real-examples" aria-labelledby="attention-title">
-      <div class="container attention-layout">
-        <div class="attention-intro">
+    <section class="section" id="real-examples" aria-labelledby="attention-title">
+      <div class="container linkedin-proof-layout">
+        <div class="linkedin-proof-intro">
           <span class="eyebrow">Real examples · Attention</span>
           <h2 id="attention-title">Ideas that make your market <span class="italic-accent">pay attention.</span></h2>
           <p class="lead">These are real examples of reach and engagement from content systems we have built. Reach matters because buyers cannot trust a name they have never encountered.</p>
           <p class="proof-caption">Select a screenshot to view it at full size.</p>
-          <a href={meetingUrl} class="btn btn-accent btn-md scrolly-cta">{ctaLabel}</a>
+          <a href={meetingUrl} class="btn btn-accent btn-md linkedin-proof-cta">{ctaLabel}</a>
         </div>
         <LinkedInResultsCarousel />
       </div>
     </section>
 
-  <section class="section scrolly conversation-gallery" id="conversations">
-    <div class="container">
-      <span class="eyebrow">Real examples · Conversations</span>
-      <div class="scrolly-concept-mobile">
-        <h3>From a familiar name to a <span class="italic-accent">real reply.</span></h3>
-        <p class="lead">Some buyers start the conversation themselves. For the ones who engage but stay quiet, we check fit and give sales a relevant reason to reach out.</p>
-        <a href={meetingUrl} class="btn btn-accent btn-md scrolly-cta">{ctaLabel}</a>
-      </div>
-      <div class="scrolly-grid">
-        <aside class="scrolly-aside">
-          <div class="scrolly-sticky">
-            <h3>From a familiar name to a <span class="italic-accent">real reply.</span></h3>
-            <p class="lead">Some buyers start the conversation themselves. For the ones who engage but stay quiet, we check fit and give sales a relevant reason to reach out.</p>
-            <p class="proof-caption">Click any screenshot to view it at full size.</p>
-            <a href={meetingUrl} class="btn btn-accent btn-md scrolly-cta">{ctaLabel}</a>
-          </div>
-        </aside>
-        <div class="scrolly-steps">
-          {dms.map((src) => (
-            <div class="scrolly-step">
-              <figure class="scrolly-card" role="button" tabindex="0" aria-label="Enlarge LinkedIn conversation example"><img loading="lazy" src={src} alt="LinkedIn message showing a sales conversation" /></figure>
-            </div>
-          ))}
+    <section class="section conversation-gallery" id="conversations" aria-labelledby="conversations-title">
+      <div class="container linkedin-proof-layout">
+        <div class="linkedin-proof-intro">
+          <span class="eyebrow">Real examples · Conversations</span>
+          <h2 id="conversations-title">From a familiar name to a <span class="italic-accent">real reply.</span></h2>
+          <p class="lead">Some buyers start the conversation themselves. For the ones who engage but stay quiet, we check fit and give sales a relevant reason to reach out.</p>
+          <p class="proof-caption">Select the image to view it at full size.</p>
+          <a href={meetingUrl} class="btn btn-accent btn-md linkedin-proof-cta">{ctaLabel}</a>
         </div>
+        <a class="conversation-graphic" data-result-image href="/linkedin-thought-leadership-conversations.webp" aria-label="Enlarge LinkedIn conversation examples">
+          <img
+            src="/linkedin-thought-leadership-conversations.webp"
+            alt="Anonymized LinkedIn messages from readers who saw a post or profile and asked to schedule a call."
+            width="1080"
+            height="1080"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
       </div>
-    </div>
-  </section>
+    </section>
 
     <section class="section customer-proof" id="customer-proof">
       <div class="container">
@@ -314,10 +300,13 @@ const questions = [
 
   .conversation-gallery { background: var(--service-pink); }
   .proof-caption { margin-top: var(--space-5); color: var(--color-muted); font-family: var(--font-mono); font-size: .75rem; }
-  .scrolly-cta { width: fit-content; margin-top: var(--space-5); }
-  .attention-layout { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: var(--space-6); }
-  .attention-intro h2 { margin-top: var(--space-3); font-size: clamp(2.05rem, 4vw, 3.05rem); text-wrap: balance; }
-  .attention-intro .lead { max-width: 36ch; margin-top: var(--space-4); }
+  .linkedin-proof-cta { width: fit-content; margin-top: var(--space-5); }
+  .linkedin-proof-layout { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: var(--space-6); }
+  .linkedin-proof-intro h2 { margin-top: var(--space-3); font-size: clamp(2.05rem, 4vw, 3.05rem); text-wrap: balance; }
+  .linkedin-proof-intro .lead { max-width: 36ch; margin-top: var(--space-4); }
+  .conversation-graphic { width: min(100%, 36rem); justify-self: center; display: block; border-radius: var(--radius-lg); cursor: zoom-in; }
+  .conversation-graphic img { display: block; width: 100%; height: auto; border-radius: inherit; }
+  .conversation-graphic:focus-visible { outline: 2px solid var(--color-heading); outline-offset: 3px; }
 
   .customer-proof { background: var(--color-surface); }
   .customer-proof-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
@@ -374,75 +363,23 @@ const questions = [
   }
   .img-lightbox-close:focus-visible { outline: 2px solid var(--color-heading); outline-offset: 3px; }
 
-  /* ---- screenshot galleries ---- */
-  section.scrolly { padding-block: 72px; }
-  .scrolly .eyebrow { margin-bottom: var(--space-5); display: inline-flex; }
-
-  .scrolly-grid { display: grid; grid-template-columns: 1fr; gap: 0; }
-  .scrolly-aside { display: none; }
-  .scrolly-concept-mobile { margin-bottom: var(--space-6); }
-  .scrolly-concept-mobile h3 { font-size: var(--font-size-h4); }
-  .scrolly-concept-mobile p { margin-top: var(--space-3); }
-
   @media (min-width: 1024px) {
-    .attention-layout { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: var(--space-7); }
-    .scrolly-grid { grid-template-columns: 0.82fr 1.18fr; gap: var(--space-7); }
-    .scrolly-aside { display: block; }
-    .scrolly-concept-mobile { display: none; }
+    .linkedin-proof-layout { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: var(--space-7); }
   }
 
-  .scrolly-sticky {
-    position: sticky; top: 12vh;
-    display: flex; flex-direction: column;
-  }
-  .scrolly-sticky h3 { font-size: var(--font-size-h2); letter-spacing: -0.025em; }
-  .scrolly-sticky p { margin-top: var(--space-4); max-width: 32ch; }
-  .scrolly-step { padding: var(--space-3) 0; }
-  @media (min-width: 1024px) {
-    .scrolly-steps {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-6);
-    }
-    .scrolly-step { min-height: 0; padding: 0; }
-  }
-
-  .scrolly-card {
-    margin: 0; width: 100%; overflow: hidden; cursor: zoom-in;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-xs);
-    transition: opacity var(--motion-duration-base) var(--motion-ease-standard),
-                transform var(--motion-duration-base) var(--motion-ease-standard),
-                box-shadow var(--motion-duration-base) var(--motion-ease-standard);
-  }
-  .scrolly-card img { display: block; width: 100%; height: auto; }
-  .scrolly-card:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
-
-  @media (min-width: 1024px) {
-    .scrolly-step .scrolly-card { opacity: 0.4; transform: scale(0.98); }
-    .scrolly-step.is-active .scrolly-card { opacity: 1; transform: scale(1); box-shadow: var(--shadow-lg); }
-  }
   @media (max-width: 1023px) {
     .service-hero-grid, .offer-grid { grid-template-columns: 1fr; gap: var(--space-6); }
     .service-hero-graphic { max-width: 650px; justify-self: center; }
     .problem-grid, .stage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .scrolly-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
-    .scrolly-step { padding: 0; }
   }
   @media (max-width: 700px) {
     .linkedin-service .btn { max-width: 100%; white-space: normal; text-align: center; }
-    :global(.linkedin-service section.section), section.scrolly { padding-block: 56px; }
+    :global(.linkedin-service section.section) { padding-block: 56px; }
     .service-hero { padding: 56px 0; }
     .service-hero h1 { font-size: clamp(2.5rem, 10vw, 3.5rem); }
     .section-heading { margin-bottom: var(--space-5); }
-    .problem-grid, .stage-grid, .customer-proof-grid, .scrolly-steps { grid-template-columns: 1fr; }
+    .problem-grid, .stage-grid, .customer-proof-grid { grid-template-columns: 1fr; }
     .problem-card, .stage-card, .customer-proof-card { padding: var(--space-5); }
-    .scrolly .eyebrow { margin-bottom: var(--space-4); }
-    .scrolly-concept-mobile { margin-bottom: var(--space-5); }
-    .scrolly-step { padding: 0; }
-    .scrolly-steps { gap: var(--space-4); }
     .service-faq-item summary { font-size: 1rem; }
   }
 </style>
@@ -454,21 +391,6 @@ const questions = [
 
 <script is:inline>
   (function () {
-    // Active-step highlight
-    document.querySelectorAll(".scrolly").forEach(function (section) {
-      var steps = Array.prototype.slice.call(section.querySelectorAll(".scrolly-step"));
-      if (steps[0]) steps[0].classList.add("is-active");
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) {
-            var idx = steps.indexOf(e.target);
-            steps.forEach(function (s, i) { s.classList.toggle("is-active", i === idx); });
-          }
-        });
-      }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
-      steps.forEach(function (s) { io.observe(s); });
-    });
-
     var lb = document.getElementById("imgLightbox");
     var lbImg = lb && lb.querySelector("img");
     if (!lbImg || typeof lb.showModal !== "function") return;
@@ -488,15 +410,6 @@ const questions = [
       });
     });
 
-    document.querySelectorAll(".scrolly-card").forEach(function (card) {
-      card.addEventListener("click", function () { openImage(card); });
-      card.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openImage(card);
-        }
-      });
-    });
     lb.addEventListener("click", function () { lb.close(); });
   })();
 </script>
