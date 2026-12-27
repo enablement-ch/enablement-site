@@ -3,7 +3,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import MarqueeLogoWall from "../components/MarqueeLogoWall.astro";
 import VideoTestimonials from "../components/VideoTestimonials.astro";
-import ThoughtLeadershipFlow from "../components/visuals/ThoughtLeadershipFlow.astro";
 import FAQ from "../components/FAQ.astro";
 import FinalCTA from "../components/FinalCTA.astro";
 
@@ -97,7 +96,15 @@ const questions = [
             <p class="home-proof"><strong>In practice:</strong> Ekipa's co-CEO said a LinkedIn post we helped create led Caritas to hire them for a pilot. <a href="/customer-results/ekipa">Read the story →</a></p>
             <a href="/linkedin-thoughtleadership" class="home-service-link">Explore LinkedIn thought leadership <span aria-hidden="true">→</span></a>
           </div>
-          <ThoughtLeadershipFlow />
+          <img
+            class="home-service-graphic"
+            src="/thought-leadership-flow.webp"
+            alt="A founder interview becomes a LinkedIn post. A relevant buyer engages with the post, is qualified for sales, and starts a pilot."
+            width="1080"
+            height="1080"
+            loading="lazy"
+            decoding="async"
+          />
         </article>
 
         <article class="home-service home-service-reverse">
@@ -109,14 +116,15 @@ const questions = [
             <p class="home-proof"><strong>In practice:</strong> Blueprint's broader outbound motion generated 30-40 qualified meetings a month. Its existing brand helped make conversations warmer. <a href="/customer-results/blueprint">Read the story →</a></p>
             <a href="/signal-based-outbound" class="home-service-link">Explore signal-based outbound <span aria-hidden="true">→</span></a>
           </div>
-          <div class="home-visual" role="img" aria-label="Website, hiring, CRM, and content signals are checked against account fit before relevant outreach reaches sales">
-            <span class="home-visual-kicker">ACTIVATION LAYER</span>
-            <div class="home-signal-grid"><span>Website visit</span><span>Hiring change</span><span>CRM activity</span><span>Content engagement</span></div>
-            <div class="home-visual-arrow">↓</div>
-            <div class="home-score"><strong>Fit + timing + context</strong><span>QUALIFIED</span></div>
-            <div class="home-visual-arrow">↓</div>
-            <div class="home-result"><strong>A relevant first message</strong><small>One reason to reach out. One useful next step.</small></div>
-          </div>
+          <img
+            class="home-service-graphic"
+            src="/signal-based-outbound-flow.webp"
+            alt="Acme’s tech stack, hiring activity, and post engagement stand out among account signals. Sales uses that context to write a relevant first email."
+            width="1080"
+            height="1080"
+            loading="lazy"
+            decoding="async"
+          />
         </article>
 
         <article class="home-service">
@@ -128,14 +136,15 @@ const questions = [
             <p class="home-proof"><strong>In practice:</strong> For Emporix, a lead handoff that took roughly three minutes and 50 clicks fell to under four seconds after automation. <a href="/resources/gtm-self-audit">Take the GTM Self Audit →</a></p>
             <a href="/ai-revenue-operations" class="home-service-link">Explore AI Revenue Operations <span aria-hidden="true">→</span></a>
           </div>
-          <div class="home-visual" role="img" aria-label="Signals and data from GTM tools pass through qualification and routing into CRM records and sales action">
-            <span class="home-visual-kicker">OPERATING LAYER</span>
-            <div class="home-ops-sources"><span>Content</span><span>Outbound</span><span>Website</span><span>CRM</span></div>
-            <div class="home-visual-arrow">↓</div>
-            <div class="home-ops-core"><strong>One connected system</strong><small>Clean · enrich · score · route · automate</small></div>
-            <div class="home-visual-arrow">↓</div>
-            <div class="home-result"><strong>Sales action + CRM feedback</strong><small>Every useful signal has an owner and outcome</small></div>
-          </div>
+          <img
+            class="home-service-graphic"
+            src="/ai-revenue-operations-flow.webp"
+            alt="AI RevOps connects marketing, sales, and data to clean, enrich, score, and route a lead. The sales rep receives the lead with its source, score, and summary."
+            width="1080"
+            height="1080"
+            loading="lazy"
+            decoding="async"
+          />
         </article>
       </div>
     </section>
@@ -169,11 +178,11 @@ const questions = [
   .home-heading { max-width: 840px; margin-bottom: 34px; }
   .home-heading h2, .home-delivery h2 { margin: 12px 0 16px; font-size: clamp(2.25rem, 4vw, 3.25rem); text-wrap: balance; }
   .home-heading .lead { max-width: 68ch; }
-  .home-problem-graphic, .home-system-graphic { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .home-problem-graphic, .home-system-graphic, .home-service-graphic { display: block; width: 100%; height: auto; border-radius: 12px; }
   .home-problem-graphic { margin-bottom: 24px; }
   .home-problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .home-problem-grid article { min-height: 245px; padding: 25px; background: var(--color-surface); border: 1px solid var(--color-border); border-top: 2px solid var(--color-accent); border-radius: 12px; }
-  .home-card-index, .home-visual-kicker { font: 500 11px var(--font-mono); color: var(--color-accent); letter-spacing: .1em; }
+  .home-card-index { font: 500 11px var(--font-mono); color: var(--color-accent); letter-spacing: .1em; }
   .home-problem-grid h3 { font-size: 22px; margin: 18px 0 12px; }
   .home-problem-grid p { font-size: 15px; line-height: 1.55; }
   .home-problem-answer { display: flex; align-items: center; gap: 16px; margin-top: 12px; padding: 20px 24px; background: #17251d; border: 1px solid #355343; border-radius: 12px; }
@@ -186,7 +195,7 @@ const questions = [
   .home-service:first-of-type { border-top: 0; padding-top: 0; }
   .home-service:last-child { padding-bottom: 0; }
   .home-service-reverse .home-service-copy { order: 2; }
-  .home-service-reverse .home-visual { order: 1; }
+  .home-service-reverse .home-service-graphic { order: 1; }
   .home-service-copy h3 { font-size: clamp(2.1rem, 3.5vw, 2.9rem); margin: 12px 0 16px; text-wrap: balance; }
   .home-service-copy > p { font-size: 18px; line-height: 1.5; }
   .home-service-copy ul { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 8px; }
@@ -197,21 +206,6 @@ const questions = [
   .home-proof a { color: #85cda3; text-underline-offset: 3px; }
   .home-service-link { display: inline-flex; align-items: center; gap: 8px; color: var(--color-heading); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--color-accent); padding-bottom: 4px; }
   .home-service-link:hover, .home-service-link:focus-visible { color: var(--color-accent); }
-  .home-visual { min-height: 330px; padding: 28px; display: flex; flex-direction: column; justify-content: center; align-items: stretch; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 18px; box-shadow: var(--shadow-md); }
-  .home-visual-kicker { margin-bottom: 25px; }
-  .home-result, .home-score, .home-ops-core { border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface-raised); padding: 14px; }
-  .home-result { display: flex; flex-direction: column; }
-  .home-result strong, .home-score strong, .home-ops-core strong { color: var(--color-heading); line-height: 1.25; }
-  .home-result small, .home-ops-core small { color: var(--color-body); font-size: 12px; }
-  .home-visual-arrow { text-align: center; color: var(--color-positive); font-size: 22px; line-height: 30px; }
-  .home-result { border-color: #355343; background: #17251d; }
-  .home-signal-grid, .home-ops-sources { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .home-signal-grid span, .home-ops-sources span { padding: 9px 12px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface-raised); color: var(--color-heading); font-size: 13px; }
-  .home-score { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-color: var(--color-accent); }
-  .home-score span { color: #85cda3; font: 500 10px var(--font-mono); }
-  .home-ops-sources { grid-template-columns: repeat(4, 1fr); }
-  .home-ops-sources span { text-align: center; padding-inline: 3px; }
-  .home-ops-core { display: flex; flex-direction: column; text-align: center; border-color: var(--color-accent); background: #261b24; }
   .home-delivery-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; }
   .home-delivery .lead { margin-bottom: 24px; }
   .home-founder-column { display: flex; flex-direction: column; align-items: stretch; gap: 20px; }
@@ -227,11 +221,10 @@ const questions = [
     .home-problem-grid, .home-service, .home-delivery-grid { grid-template-columns: 1fr; }
     .home-problem-grid article { min-height: 0; }
     .home-service { gap: 24px; padding-block: 42px; }
-    .home-service-reverse .home-service-copy, .home-service-reverse .home-visual { order: initial; }
+    .home-service-reverse .home-service-copy, .home-service-reverse .home-service-graphic { order: initial; }
   }
   @media (max-width: 480px) {
-    .home-problem-grid article, .home-visual { padding: 20px; }
+    .home-problem-grid article { padding: 20px; }
     .home-founder-card { flex-direction: column; }
-    .home-ops-sources { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
