@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import VideoTestimonials from "../components/VideoTestimonials.astro";
-import ThoughtLeadershipFlow from "../components/visuals/ThoughtLeadershipFlow.astro";
 
 const impressions = [
   "/linkedin-results/img/impressions/impressions-2.5m.png",
@@ -102,7 +101,14 @@ const questions = [
           </div>
           <p class="service-hero-fit">Best for founders and executives who have tried LinkedIn, operate in a crowded market, and want content to contribute to pipeline.</p>
         </div>
-        <ThoughtLeadershipFlow />
+        <img
+          class="service-hero-graphic"
+          src="/linkedin-thought-leadership-hero.webp"
+          alt="A founder interview becomes a LinkedIn post. A relevant buyer engages with the post, is qualified for sales, and starts a pilot."
+          width="1080"
+          height="1080"
+          fetchpriority="high"
+        />
       </div>
     </header>
 
@@ -304,6 +310,7 @@ const questions = [
     border-bottom: 1px solid var(--color-border);
   }
   .service-hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: var(--space-7); align-items: center; }
+  .service-hero-graphic { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
   .service-hero h1 { max-width: 730px; margin-top: var(--space-4); font-size: clamp(2.7rem, 5vw, 4.6rem); font-weight: 700; }
   .service-hero .lead { max-width: 650px; margin-top: var(--space-5); }
   .service-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-5); margin-top: var(--space-6); }
@@ -433,6 +440,7 @@ const questions = [
   }
   @media (max-width: 1023px) {
     .service-hero-grid, .offer-grid { grid-template-columns: 1fr; gap: var(--space-6); }
+    .service-hero-graphic { max-width: 650px; justify-self: center; }
     .problem-grid, .stage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .scrolly-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
     .scrolly-step { padding: 0; }
