@@ -3,7 +3,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import MarqueeLogoWall from "../components/MarqueeLogoWall.astro";
 import VideoTestimonials from "../components/VideoTestimonials.astro";
-import AllboundFlow from "../components/visuals/AllboundFlow.astro";
 import ThoughtLeadershipFlow from "../components/visuals/ThoughtLeadershipFlow.astro";
 import FAQ from "../components/FAQ.astro";
 import FinalCTA from "../components/FinalCTA.astro";
@@ -64,10 +63,18 @@ const questions = [
       <div class="container">
         <div class="home-heading">
           <span class="eyebrow">The Allbound engine</span>
-          <h2>Many ways in. <span class="italic-accent">One path to a better sales conversation.</span></h2>
+          <h2><span class="italic-accent">Build more pipeline</span> by making inbound, outbound and RevOps work as one.</h2>
           <p class="lead">Outbound, content, and ads create reach, traffic, and responses. We capture the signals they generate, qualify the accounts and contacts behind them, and route the right opportunities to sales with context.</p>
         </div>
-        <AllboundFlow />
+        <img
+          class="home-system-graphic"
+          src="/allbound-engine-flow.webp"
+          alt="Outbound, content, and ads generate signals that are captured and qualified. Sales receives qualified leads with context, starts conversations, and closes deals. The results feed back into the next campaign."
+          width="2240"
+          height="2520"
+          loading="lazy"
+          decoding="async"
+        />
         <p class="home-system-note">This is the architecture behind the motion, not a fixed list of channels every client must run.</p>
         <div class="home-system-action"><a href={meetingUrl} class="btn btn-accent btn-md">Book a GTM session</a></div>
       </div>
@@ -162,7 +169,8 @@ const questions = [
   .home-heading { max-width: 840px; margin-bottom: 34px; }
   .home-heading h2, .home-delivery h2 { margin: 12px 0 16px; font-size: clamp(2.25rem, 4vw, 3.25rem); text-wrap: balance; }
   .home-heading .lead { max-width: 68ch; }
-  .home-problem-graphic { display: block; width: 100%; height: auto; margin-bottom: 24px; border-radius: 12px; }
+  .home-problem-graphic, .home-system-graphic { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .home-problem-graphic { margin-bottom: 24px; }
   .home-problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .home-problem-grid article { min-height: 245px; padding: 25px; background: var(--color-surface); border: 1px solid var(--color-border); border-top: 2px solid var(--color-accent); border-radius: 12px; }
   .home-card-index, .home-visual-kicker { font: 500 11px var(--font-mono); color: var(--color-accent); letter-spacing: .1em; }
