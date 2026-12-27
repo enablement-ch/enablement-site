@@ -1,0 +1,175 @@
+---
+const imagePath = "/linkedin-results/img/impressions/";
+const results = [
+  { image: "impressions-2.5m.png", width: 1424, height: 1182, value: "2.5", unit: "M", label: "impressions", alt: "LinkedIn analytics showing 2,530,054 impressions and 1,028,409 members reached." },
+  { image: "impressions-2.49m.png", width: 725, height: 830, value: "2.49", unit: "M", label: "impressions", alt: "LinkedIn analytics showing 2,489,175 impressions, up 529.9% from the previous 172 days." },
+  { image: "engagement-37k.png", width: 697, height: 787, value: "37", unit: "K", label: "engagements", alt: "LinkedIn analytics showing 37,230 social engagements, including 13,985 saves." },
+  { image: "followers-20k.png", width: 1104, height: 758, value: "20.4", unit: "K", label: "total followers", alt: "LinkedIn analytics showing 20,414 total followers, up 72.7% from the previous 365 days." },
+  { image: "small-account-spike.png", width: 727, height: 294, value: "24.6", unit: "K", label: "post impressions", alt: "LinkedIn analytics showing 24,597 post impressions and 1,293 followers." },
+  { image: "top-posts.png", width: 687, height: 713, value: "255", unit: "K", label: "impressions on one post", alt: "Three top-performing LinkedIn posts with 255,000, 204,000, and 202,000 impressions." },
+];
+---
+
+<div class="results-carousel" data-results-carousel role="group" aria-roledescription="carousel" aria-label="LinkedIn reach and engagement examples">
+  <div class="results-stack">
+    {results.map(({ image, width, height, value, unit, label, alt }, index) => (
+      <article class="result-card" data-result-card data-label={`${value}${unit} ${label}`} aria-label={`Example ${index + 1} of ${results.length}`}>
+        <p class="result-metric">
+          <strong>{value}<span>{unit}</span></strong>
+          <span class="result-metric-label">{label}</span>
+        </p>
+        <div class="result-rule" aria-hidden="true"></div>
+        <a class="result-screenshot" data-result-image href={`${imagePath}${image}`} aria-label={`Enlarge screenshot for ${value}${unit} ${label}`}>
+          <img src={`${imagePath}${image}`} {alt} {width} {height} loading="lazy" decoding="async" />
+        </a>
+      </article>
+    ))}
+  </div>
+
+  <div class="results-controls" data-results-controls hidden>
+    <button type="button" data-result-direction="-1" aria-label="Previous LinkedIn result"><span aria-hidden="true">←</span></button>
+    <div class="results-progress" aria-hidden="true">
+      {results.map(() => <span data-result-indicator></span>)}
+    </div>
+    <button type="button" data-result-direction="1" aria-label="Next LinkedIn result"><span aria-hidden="true">→</span></button>
+    <span class="results-status" data-results-status role="status"></span>
+  </div>
+</div>
+
+<style>
+  .results-carousel {
+    --stack-rise: clamp(42px, 5vw, 64px);
+    --card-padding: clamp(13px, 2vw, 23px);
+    --metric-size: clamp(2rem, 13cqi, 4.75rem);
+    min-width: 0;
+    width: min(100%, 36rem);
+    justify-self: center;
+    container-type: inline-size;
+  }
+
+  .results-stack { display: grid; gap: var(--space-4); }
+  .result-card {
+    min-width: 0;
+    position: relative;
+    padding: var(--card-padding);
+    overflow: hidden;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(155deg, var(--color-surface-raised), var(--color-canvas));
+  }
+  .result-metric {
+    display: flex;
+    align-items: baseline;
+    column-gap: clamp(10px, 3cqi, 18px);
+    max-width: none;
+    min-height: var(--metric-size);
+  }
+  .result-metric strong {
+    flex: none;
+    color: var(--color-heading);
+    font: 700 var(--metric-size)/1 var(--font-mono);
+    letter-spacing: -.09em;
+  }
+  .result-metric strong span { color: var(--color-accent); }
+  .result-metric-label { color: var(--color-body); font-size: clamp(.85rem, 3.6cqi, 1.25rem); line-height: 1.2; }
+  .result-rule { height: 3px; margin-block: var(--space-3) var(--space-4); border-radius: var(--radius-pill); background: linear-gradient(to right, var(--color-accent) 38%, var(--color-border) 38%); }
+  .result-screenshot {
+    display: block;
+    position: relative;
+    aspect-ratio: 6 / 5;
+    border-radius: var(--radius-md);
+    background: var(--color-canvas);
+    cursor: zoom-in;
+  }
+  .result-screenshot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
+  .result-screenshot:focus-visible, .results-controls button:focus-visible { outline: 2px solid var(--color-accent-on); outline-offset: 3px; }
+
+  [data-ready] .results-stack { isolation: isolate; padding-top: var(--stack-rise); gap: 0; }
+  [data-ready] .result-card { grid-area: 1 / 1; transform-origin: center top; }
+  [data-motion] .result-card {
+    transition: transform 420ms var(--motion-ease-standard), opacity 320ms var(--motion-ease-standard), border-color 320ms ease, box-shadow 320ms ease;
+  }
+  [data-motion] .result-metric { transition: transform 420ms var(--motion-ease-standard); }
+  [data-motion] .result-metric strong, [data-motion] .result-metric-label { transition: font-size 420ms var(--motion-ease-standard); }
+  [data-depth="0"] { z-index: 3; border-color: var(--color-accent); box-shadow: 0 0 24px var(--texture-hover), 0 14px 44px var(--texture-warm); }
+  [data-depth="1"] { z-index: 2; opacity: .55; transform: translateY(calc(var(--stack-rise) * -.5)) scale(.93); }
+  [data-depth="2"] { z-index: 1; opacity: .32; transform: translateY(calc(-1 * var(--stack-rise))) scale(.86); }
+  [data-depth="3"] { z-index: 0; opacity: 0; transform: translateY(calc(-1 * var(--stack-rise))) scale(.8); }
+  [data-ready] .result-card:not([data-depth="0"]) { pointer-events: none; }
+  [data-ready] .result-card:not([data-depth="0"]) .result-metric { column-gap: var(--space-2); transform: translateY(calc(-.65 * var(--card-padding))); }
+  [data-ready] .result-card:not([data-depth="0"]) strong { font-size: clamp(.88rem, 4.6cqi, 1.55rem); }
+  [data-ready] .result-card:not([data-depth="0"]) .result-metric-label { font-size: clamp(.65rem, 2.45cqi, .85rem); }
+
+  .results-controls:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: var(--space-4); margin-top: var(--space-5); }
+  .results-controls button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-heading);
+    font: 400 1.3rem/1 var(--font-sans);
+    cursor: pointer;
+  }
+  .results-controls button:hover { background: var(--color-surface-raised); }
+  .results-controls button[data-result-direction="1"] { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-accent-on); }
+  .results-controls button[data-result-direction="1"]:hover { border-color: var(--color-accent-hover); background: var(--color-accent-hover); }
+  .results-progress { display: flex; gap: 4px; }
+  .results-progress span { width: 12px; height: 3px; border-radius: var(--radius-pill); background: var(--color-border-strong); }
+  .results-progress .is-current { background: var(--color-accent); }
+  .results-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-motion] .result-card, [data-motion] .result-metric,
+    [data-motion] .result-metric strong, [data-motion] .result-metric-label { transition: none; }
+  }
+</style>
+
+<script>
+  for (const carousel of document.querySelectorAll<HTMLElement>("[data-results-carousel]")) {
+    const cards = [...carousel.querySelectorAll<HTMLElement>("[data-result-card]")];
+    const indicators = [...carousel.querySelectorAll("[data-result-indicator]")];
+    const controls = carousel.querySelector<HTMLElement>("[data-results-controls]");
+    const status = carousel.querySelector<HTMLElement>("[data-results-status]");
+    if (!controls || !status || cards.length < 2) continue;
+
+    let current = 0;
+
+    const showResult = (index: number) => {
+      const moveFocus = cards[current].contains(document.activeElement);
+      current = (index + cards.length) % cards.length;
+
+      cards.forEach((card, position) => {
+        const depth = (position - current + cards.length) % cards.length;
+        card.dataset.depth = String(Math.min(depth, 3));
+        card.inert = depth !== 0;
+        indicators[position].classList.toggle("is-current", depth === 0);
+      });
+
+      status.textContent = `Example ${current + 1} of ${cards.length}. ${cards[current].dataset.label}.`;
+      if (moveFocus) cards[current].querySelector("a")?.focus({ preventScroll: true });
+    };
+
+    showResult(0);
+    carousel.dataset.ready = "";
+    controls.hidden = false;
+
+    controls.querySelectorAll<HTMLButtonElement>("[data-result-direction]").forEach((button) => {
+      button.addEventListener("click", () => {
+        carousel.dataset.motion = "";
+        showResult(current + Number(button.dataset.resultDirection));
+      });
+    });
+
+    carousel.addEventListener("keydown", (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      carousel.dataset.motion = "";
+      showResult(current + (event.key === "ArrowLeft" ? -1 : 1));
+    });
+  }
+</script>

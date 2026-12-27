@@ -1,15 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import LinkedInResultsCarousel from "../components/LinkedInResultsCarousel.astro";
 import VideoTestimonials from "../components/VideoTestimonials.astro";
-
-const impressions = [
-  "/linkedin-results/img/impressions/impressions-2.5m.png",
-  "/linkedin-results/img/impressions/impressions-2.49m.png",
-  "/linkedin-results/img/impressions/engagement-37k.png",
-  "/linkedin-results/img/impressions/followers-20k.png",
-  "/linkedin-results/img/impressions/small-account-spike.png",
-  "/linkedin-results/img/impressions/top-posts.png",
-];
 
 const dms = [
   "/linkedin-results/img/dms/dm-carolyn-b.png",
@@ -153,34 +145,18 @@ const questions = [
       </div>
     </section>
 
-  <!-- Keep the complete original screenshot galleries and click-to-enlarge behavior. -->
-  <section class="section scrolly" id="real-examples">
-    <div class="container">
-      <span class="eyebrow">Real examples · Attention</span>
-      <div class="scrolly-concept-mobile">
-        <h3>Ideas that make your market <span class="italic-accent">pay attention.</span></h3>
-        <p class="lead">These are real examples of reach and engagement from content systems we have built. Reach matters because buyers cannot trust a name they have never encountered.</p>
-        <a href={meetingUrl} class="btn btn-accent btn-md scrolly-cta">{ctaLabel}</a>
-      </div>
-      <div class="scrolly-grid">
-        <aside class="scrolly-aside">
-          <div class="scrolly-sticky">
-            <h3>Ideas that make your market <span class="italic-accent">pay attention.</span></h3>
-            <p class="lead">These are real examples of reach and engagement from content systems we have built. Reach matters because buyers cannot trust a name they have never encountered.</p>
-            <p class="proof-caption">Click any screenshot to view it at full size.</p>
-            <a href={meetingUrl} class="btn btn-accent btn-md scrolly-cta">{ctaLabel}</a>
-          </div>
-        </aside>
-        <div class="scrolly-steps">
-          {impressions.map((src) => (
-            <div class="scrolly-step">
-              <figure class="scrolly-card" role="button" tabindex="0" aria-label="Enlarge LinkedIn reach example"><img loading="lazy" src={src} alt="LinkedIn reach or engagement result from a content system" /></figure>
-            </div>
-          ))}
+    <section class="section attention-section" id="real-examples" aria-labelledby="attention-title">
+      <div class="container attention-layout">
+        <div class="attention-intro">
+          <span class="eyebrow">Real examples · Attention</span>
+          <h2 id="attention-title">Ideas that make your market <span class="italic-accent">pay attention.</span></h2>
+          <p class="lead">These are real examples of reach and engagement from content systems we have built. Reach matters because buyers cannot trust a name they have never encountered.</p>
+          <p class="proof-caption">Select a screenshot to view it at full size.</p>
+          <a href={meetingUrl} class="btn btn-accent btn-md scrolly-cta">{ctaLabel}</a>
         </div>
+        <LinkedInResultsCarousel />
       </div>
-    </div>
-  </section>
+    </section>
 
   <section class="section scrolly conversation-gallery" id="conversations">
     <div class="container">
@@ -339,6 +315,9 @@ const questions = [
   .conversation-gallery { background: var(--service-pink); }
   .proof-caption { margin-top: var(--space-5); color: var(--color-muted); font-family: var(--font-mono); font-size: .75rem; }
   .scrolly-cta { width: fit-content; margin-top: var(--space-5); }
+  .attention-layout { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: var(--space-6); }
+  .attention-intro h2 { margin-top: var(--space-3); font-size: clamp(2.05rem, 4vw, 3.05rem); text-wrap: balance; }
+  .attention-intro .lead { max-width: 36ch; margin-top: var(--space-4); }
 
   .customer-proof { background: var(--color-surface); }
   .customer-proof-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
@@ -382,12 +361,18 @@ const questions = [
 
   /* ---- image lightbox ---- */
   .img-lightbox {
-    position: fixed; inset: 0; z-index: 60; display: none;
-    align-items: center; justify-content: center; padding: var(--space-6);
+    position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+    margin: 0; border: 0; padding: var(--space-5); align-items: center; justify-content: center;
     background: rgba(15, 18, 23, 0.92); cursor: zoom-out;
   }
-  .img-lightbox.open { display: flex; }
-  .img-lightbox img { max-width: 92vw; max-height: 90vh; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); }
+  .img-lightbox[open] { display: flex; }
+  .img-lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); }
+  .img-lightbox-close {
+    position: absolute; inset: var(--space-4) var(--space-4) auto auto; display: grid; place-items: center;
+    width: 44px; height: 44px; padding: 0; border: 1px solid var(--color-border-strong); border-radius: 50%;
+    background: var(--color-surface); color: var(--color-heading); font: 400 1.6rem/1 var(--font-sans); cursor: pointer;
+  }
+  .img-lightbox-close:focus-visible { outline: 2px solid var(--color-heading); outline-offset: 3px; }
 
   /* ---- screenshot galleries ---- */
   section.scrolly { padding-block: 72px; }
@@ -400,6 +385,7 @@ const questions = [
   .scrolly-concept-mobile p { margin-top: var(--space-3); }
 
   @media (min-width: 1024px) {
+    .attention-layout { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: var(--space-7); }
     .scrolly-grid { grid-template-columns: 0.82fr 1.18fr; gap: var(--space-7); }
     .scrolly-aside { display: block; }
     .scrolly-concept-mobile { display: none; }
@@ -461,7 +447,10 @@ const questions = [
   }
 </style>
 
-<div class="img-lightbox" id="imgLightbox"><img src="" alt="" /></div>
+<dialog class="img-lightbox" id="imgLightbox" aria-label="Full-size LinkedIn screenshot">
+  <button type="button" class="img-lightbox-close" aria-label="Close screenshot"><span aria-hidden="true">×</span></button>
+  <img alt="" />
+</dialog>
 
 <script is:inline>
   (function () {
@@ -480,28 +469,34 @@ const questions = [
       steps.forEach(function (s) { io.observe(s); });
     });
 
-    // Image lightbox
     var lb = document.getElementById("imgLightbox");
     var lbImg = lb && lb.querySelector("img");
+    if (!lbImg || typeof lb.showModal !== "function") return;
+
+    function openImage(card) {
+      var img = card.querySelector("img");
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt;
+      lb.showModal();
+    }
+
+    document.querySelectorAll("[data-result-image]").forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        openImage(link);
+      });
+    });
+
     document.querySelectorAll(".scrolly-card").forEach(function (card) {
-      function openImage() {
-        var img = card.querySelector("img");
-        if (!img || !lb) return;
-        lbImg.src = img.src;
-        lbImg.alt = img.alt;
-        lb.classList.add("open");
-      }
-      card.addEventListener("click", openImage);
+      card.addEventListener("click", function () { openImage(card); });
       card.addEventListener("keydown", function (e) {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          openImage();
+          openImage(card);
         }
       });
     });
-    if (lb) lb.addEventListener("click", function () { lb.classList.remove("open"); });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && lb) lb.classList.remove("open");
-    });
+    lb.addEventListener("click", function () { lb.close(); });
   })();
 </script>
