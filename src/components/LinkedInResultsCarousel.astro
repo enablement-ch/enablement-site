@@ -89,8 +89,6 @@ const results = [
   [data-motion] .result-card {
     transition: transform 420ms var(--motion-ease-standard), opacity 320ms var(--motion-ease-standard), border-color 320ms ease, box-shadow 320ms ease;
   }
-  [data-motion] .result-metric { transition: transform 420ms var(--motion-ease-standard); }
-  [data-motion] .result-metric strong, [data-motion] .result-metric-label { transition: font-size 420ms var(--motion-ease-standard); }
   [data-depth="0"] { z-index: 3; border-color: var(--color-accent); box-shadow: 0 0 24px var(--texture-hover), 0 14px 44px var(--texture-warm); }
   [data-depth="1"] { z-index: 2; opacity: .55; transform: translateY(calc(var(--stack-rise) * -.5)) scale(.93); }
   [data-depth="2"] { z-index: 1; opacity: .32; transform: translateY(calc(-1 * var(--stack-rise))) scale(.86); }
@@ -123,8 +121,7 @@ const results = [
   .results-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   @media (prefers-reduced-motion: reduce) {
-    [data-motion] .result-card, [data-motion] .result-metric,
-    [data-motion] .result-metric strong, [data-motion] .result-metric-label { transition: none; }
+    [data-motion] .result-card { transition: none; }
   }
 </style>
 
