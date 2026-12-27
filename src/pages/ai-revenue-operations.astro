@@ -120,14 +120,14 @@ const questions = [
           </div>
           <p class="fit-note">For B2B teams whose tools, data, and people are working harder than the revenue system around them.</p>
         </div>
-        <div class="hero-panel" aria-label="Illustrative connected revenue operations system">
-          <div class="panel-header"><span>REVENUE SYSTEM</span><span class="panel-status"><i aria-hidden="true"></i> CONNECTED</span></div>
-          <div class="panel-inputs"><span>Website and content</span><span>Outbound and events</span><span>CRM and product data</span></div>
-          <div class="panel-flow" aria-hidden="true">↓</div>
-          <div class="panel-engine"><span class="engine-mark" aria-hidden="true">↳</span><div><strong>One operating layer</strong><small>Clean data · score · route · automate</small></div></div>
-          <div class="panel-flow" aria-hidden="true">↓</div>
-          <div class="panel-outputs"><div><span class="output-dot" aria-hidden="true"></span><strong>Sales knows what to do next</strong></div><div><span class="output-dot" aria-hidden="true"></span><strong>Leadership sees what creates revenue</strong></div></div>
-        </div>
+        <img
+          class="revops-hero-graphic"
+          src="/ai-revenue-operations-hero.webp"
+          alt="AI RevOps connects marketing, sales, and data to clean, enrich, score, and route leads. The sales rep receives the lead with its source, score, and summary."
+          width="1080"
+          height="1080"
+          fetchpriority="high"
+        />
       </div>
     </header>
 
@@ -294,21 +294,8 @@ const questions = [
   .fit-note { max-width: 620px; margin-top: var(--space-5); color: var(--color-body); font-size: .92rem; }
   .text-link { display: inline-flex; align-items: center; gap: var(--space-2); width: fit-content; color: var(--color-accent); font-weight: 700; text-decoration: none; }
   .text-link:hover { color: var(--color-accent-hover); text-decoration: underline; text-underline-offset: 4px; }
-  .hero-panel { padding: var(--space-5); border: 1px solid var(--color-border-strong); border-top: 3px solid var(--color-accent); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-md); }
-  .panel-header, .journey-top { display: flex; justify-content: space-between; gap: var(--space-2); color: var(--color-accent); font: 700 .69rem var(--font-mono); letter-spacing: .07em; }
-  .panel-status { display: inline-flex; align-items: center; gap: 7px; color: var(--color-positive); }
-  .panel-status i { width: 6px; height: 6px; border-radius: 50%; background: var(--color-positive); }
-  .panel-inputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); margin-top: var(--space-5); }
-  .panel-inputs span { display: grid; min-height: 62px; place-items: center; padding: var(--space-2); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface-raised); color: var(--color-heading); text-align: center; font-size: .75rem; line-height: 1.3; }
-  .panel-flow { color: var(--color-positive); text-align: center; font-size: 1.3rem; line-height: 1.5; }
-  .panel-engine { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--color-accent); border-radius: var(--radius-sm); background: var(--color-canvas); }
-  .engine-mark { display: grid; flex: 0 0 38px; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: var(--color-accent); color: #fff; font-size: 1.3rem; }
-  .panel-engine strong, .panel-engine small { display: block; }
-  .panel-engine strong { color: var(--color-heading); }
-  .panel-engine small { color: var(--color-body); font-size: .78rem; }
-  .panel-outputs { display: grid; gap: var(--space-2); }
-  .panel-outputs div { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface-raised); color: var(--color-heading); font-size: .84rem; }
-  .output-dot { flex: 0 0 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--color-positive); }
+  .revops-hero-graphic { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
+  .journey-top { display: flex; justify-content: space-between; gap: var(--space-2); color: var(--color-accent); font: 700 .69rem var(--font-mono); letter-spacing: .07em; }
   .section-heading { max-width: 850px; margin-bottom: var(--space-6); }
   .section-heading h2, .example-copy h2, .subscription-grid h2, .faq-intro h2 { margin-top: var(--space-3); font-size: clamp(2.05rem, 4vw, 3.1rem); }
   .section-heading .lead, .example-copy .lead, .subscription-grid .lead { margin-top: var(--space-3); }
@@ -378,7 +365,7 @@ const questions = [
   .final-inner .lead { max-width: 670px; margin: var(--space-4) auto var(--space-5); }
   @media (max-width: 1023px) {
     .hero-grid, .example-grid, .subscription-grid { grid-template-columns: 1fr; gap: var(--space-6); }
-    .hero-panel { max-width: 650px; }
+    .revops-hero-graphic { max-width: 650px; justify-self: center; }
     .system-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .capability-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -393,6 +380,5 @@ const questions = [
     .foundation { display: block; }
     .foundation p { margin-top: var(--space-2); }
     .proof-card h3 { min-height: 0; }
-    .panel-inputs span { font-size: .66rem; }
   }
 </style>

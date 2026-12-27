@@ -7,8 +7,6 @@ interface Props {
   secondaryLabel?: string;
   /** Rotating headlines. The first entry is the static and reduced-motion fallback. */
   rotatingHeadlines?: { lead: string; accent: string }[];
-  /** Vimeo URL (any format) for the hero VSL. Loaded on click. */
-  vimeoUrl?: string;
 }
 
 const {
@@ -23,30 +21,7 @@ const {
     { lead: "Reach the right people", accent: "at the right time." },
     { lead: "Grow revenue", accent: "without adding headcount." },
   ],
-  vimeoUrl = "https://vimeo.com/1054121771/bbe92f66a3",
 } = Astro.props;
-
-// Parse Vimeo URL: vimeo.com/{id}/{hash} or vimeo.com/{id}
-const vimeoMatch = vimeoUrl?.match(/vimeo\.com\/(\d+)(?:\/([a-zA-Z0-9]+))?/);
-const vimeoId = vimeoMatch?.[1];
-const vimeoHash = vimeoMatch?.[2];
-
-// Fetch the Vimeo thumbnail at build time so the facade renders a preview image
-// instead of an empty card.
-let vimeoThumb = "";
-if (vimeoUrl) {
-  try {
-    const res = await fetch(
-      `https://vimeo.com/api/oembed.json?url=${encodeURIComponent(vimeoUrl)}`
-    );
-    if (res.ok) {
-      const data = await res.json();
-      vimeoThumb = (data.thumbnail_url || "").replace(/_\d+x\d+/, "_1280");
-    }
-  } catch (e) {
-    // graceful fallback - facade renders without thumbnail
-  }
-}
 ---
 
 <header class="hero texture-grid">
@@ -65,28 +40,6 @@ if (vimeoUrl) {
     </div>
   </div>
 
-  <!-- VSL frame under the headline -->
-  <div class="hero-visual">
-    <div
-      class:list={["hero-visual-frame", "vimeo-facade", vimeoThumb && "has-thumb"]}
-      aria-label="Intro video"
-      data-vimeo-id={vimeoId}
-      data-vimeo-hash={vimeoHash}
-      style={vimeoThumb
-        ? `background-image: url(${vimeoThumb}); background-size: cover; background-position: center;`
-        : undefined}
-    >
-      <div class="hero-visual-play">
-        <button class="play-btn" aria-label="Play intro video">
-          <svg viewBox="0 0 24 24" fill="currentColor"
-            ><path d="M8 5v14l11-7z"></path></svg
-          >
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- CTAs below the video -->
   <div class="container">
     <div class="hero-actions hero-actions-below">
       <a href={primaryHref} class="btn btn-accent btn-md">{primaryLabel}</a>
